@@ -18,4 +18,7 @@ services:
     # ports:
     #   - "18800:18800"
     volumes:
-      - "./data:/root/.picoclaw"
+      - "pico_data:/root/.picoclaw"
+
+volumes:
+  pico_data:
