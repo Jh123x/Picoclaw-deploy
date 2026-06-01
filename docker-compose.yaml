@@ -1,0 +1,20 @@
+services:
+  picoclaw-launcher:
+    image: "docker.io/sipeed/picoclaw:launcher"
+    restart: unless-stopped
+    environment:
+      - PICOCLAW_GATEWAY_HOST=0.0.0.0
+    healthcheck:
+      test:
+        - CMD
+        - wget
+        - "--spider"
+        - "http://localhost:18800"
+      interval: 10s
+      timeout: 5s
+      retries: 5
+      start_period: 30s
+    ports:
+      - "18800:18800"
+    volumes:
+      - "./data:/root/.picoclaw"
