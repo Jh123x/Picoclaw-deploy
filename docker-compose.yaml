@@ -14,7 +14,8 @@ services:
       timeout: 5s
       retries: 5
       start_period: 30s
-    ports:
-      - "18800:18800"
+    # Service is exposed through Traefik
+    # ports:
+    #   - "18800:18800"
     volumes:
       - "./data:/root/.picoclaw"
